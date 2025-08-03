@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>本免練習問題1（全90問）</title>
+<style>
+  body {
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic Pro", Meiryo, sans-serif;
+    background: #f0f4f8;
+    margin: 0; padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .question {
+    background: white;
+    padding: 15px 20px;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  }
+  .question p {
+    margin: 0 0 10px 0;
+    line-height: 1.5;
+  }
+  .btn-group {
+    display: flex;
+    gap: 10px;
+  }
+  button {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button.correct {
+    background-color: #4caf50;
+    color: white;
+  }
+  button.incorrect {
+    background-color: #f44336;
+    color: white;
+  }
+  button:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+</style>
+</head>
+
+<body>
+<h1>本免練習問題1（全90問）</h1>
+
+<div id="questions-container"></div>
+
+<script>
+  const questions = [
+    { text: 'オートマチック車のクリープ現象とは、チェンジレバーを「P」や「N」以外に入れると、アクセルペダルを踏まなくても、自動車がゆっくり動き出すことをいう。', correct: true },
+    { text: '追越には、長い距離を必要とするので、追越に要する距離や時間を正しく判断することが大切である。', correct: true },
+    { text: 'ハイドロプレーニング現象とは、ブレーキオイルに気泡が入り、ブレーキがきかなくなることをいう。', correct: false },
+    { text: 'タイヤがすり減っていると路面とタイヤとの摩擦抵抗は小さくなり、制動距離は長くなるが空走距離には影響しない。', correct: false },
+    { text: '交差点以外で、横断歩道も自転車横断帯も踏切もないところで、警察官が両腕でを平行に上げているときは、警察官の身体に対面する車は、その1メートル手前で停止しなければならない。', correct: true },
+    { text: '二輪車を運転するときは、足を逆八の字形にし、つま先はブレーキペダルの下に入れる。', correct: false },
+    { text: '路側帯のある道路で駐停車するとき、路側帯の幅が0.75メートル以下の場合は、車道に沿って止めなければならない。', correct: true },
+    { text: '踏切を通過するときは、落輪しないようにやや中央寄りを通行する。', correct: true },
+    { text: '二輪車を安全に急停止させるためには、前輪ブレーキは補助的に使い、後輪ブレーキをできるだけ強く踏むとよい。', correct: false },
+    { text: '交差点（環状交差点を除く）で右折しようとするとき、反対方向から直進してくる二輪車がある場合は、自分の車に優先権があるので先に右折できる。', correct: false },
+
+    { text: '運転中の飲食は、運転操作の妨げになるので、やめるべきである。', correct: true },
+    { text: '夜間の走行で、ハイビームを使用するのは対向車がいない場合のみである。', correct: true },
+    { text: '車両総重量が7トン以上の車は、一般道路で速度制限が70キロメートル毎時に設定されている。', correct: false },
+    { text: '雨の日は制動距離が延びるため、車間距離を十分にとる必要がある。', correct: true },
+    { text: '踏切付近では徐行しなければならない。', correct: true },
+    { text: '道路の右側に駐車することはできる。', correct: false },
+    { text: '車線変更の際には、必要に応じて方向指示器を使用する。', correct: true },
+    { text: '運転免許の更新は、5年ごとに行う。', correct: false },
+    { text: '二輪車は原動機付自転車よりも速度制限が高い。', correct: true },
+    { text: '駐車場ではエンジンを停止しても、排気ガスは出ることがある。', correct: true },
+
+    { text: '昼間の運転では、ライトの点灯は不要である。', correct: false },
+    { text: '夜間は、前照灯を上向きに調節することが必要である。', correct: true },
+    { text: '速度を上げるほど、衝突時の被害は軽くなる。', correct: false },
+    { text: '交差点では、優先道路を走行している車が優先される。', correct: true },
+    { text: '急こう配の坂道は、エンジンブレーキを活用すると安全に下りることができる。', correct: true },
+    { text: '自転車は、歩道を走行してもよい場合がある。', correct: true },
+    { text: '運転中の携帯電話での通話は、法律で禁止されている。', correct: true },
+    { text: 'シートベルトは、座席に着席していれば運転者だけでよい。', correct: false },
+    { text: '信号のない横断歩道で歩行者がいる場合は、車は停止しなければならない。', correct: true },
+    { text: '自動車の保険は、任意で加入するものが多い。', correct: true },
+
+    { text: '高速道路では、最低速度が定められている。', correct: true },
+    { text: 'トンネル内では、車間距離を短くして走行してよい。', correct: false },
+    { text: '飲酒運転は、法律で厳しく禁じられている。', correct: true },
+    { text: '車両の灯火類は、点灯していなくても違反になることがある。', correct: true },
+    { text: '左折する際は、必ず方向指示器を出さなければならない。', correct: true },
+    { text: '二輪車の運転は、速度制限が自動車よりも緩やかである。', correct: false },
+    { text: '車両総重量が3.5トン以上の車は、特別な運転免許が必要である。', correct: true },
+    { text: '車幅の広い車は、左側より走行しなければならない。', correct: false },
+    { text: '運転中の疲労は、注意力の低下を招く。', correct: true },
+    { text: '制動距離とは、ブレーキをかけてから停止するまでの距離をいう。', correct: true },
+
+    { text: '夜間は、歩行者の視認が難しいため、速度を落として走行する必要がある。', correct: true },
+    { text: '車両の点検は、毎日行うことが望ましい。', correct: true },
+    { text: '追越禁止区間では、追越をしてもよい。', correct: false },
+    { text: '車両の幅や高さは、法律で定められている。', correct: true },
+    { text: '右折する際は、必ず右側に寄らなければならない。', correct: true },
+    { text: '急ブレーキをかけると、車の後部が浮くことがある。', correct: true },
+    { text: '歩行者優先の標識があるところでは、歩行者を優先する。', correct: true },
+    { text: '二輪車は、ヘルメットの着用が法律で義務づけられている。', correct: true },
+    { text: '交差点での一時停止は、停止線の前でなければならない。', correct: true },
+    { text: '夜間の運転では、速度を控えめにすることが安全運転のポイントである。', correct: true },
+
+    { text: '運転中の携帯電話の操作は禁止されている。', correct: true },
+    { text: '速度制限は、標識によって変更されることがある。', correct: true },
+    { text: '道路の端に駐停車してもよい。', correct: false },
+    { text: '高速道路では、車線変更は自由に行える。', correct: false },
+    { text: '歩行者は、横断歩道の安全を最優先に考えなければならない。', correct: true },
+    { text: '車の点検は、燃料の種類に関係なく定期に行うことが必要である。', correct: true },
+    { text: '車両総重量が5トン以上の場合、特別な免許が必要である。', correct: true },
+    { text: '制動距離は、路面の状態や天候によって変わる。', correct: true },
+    { text: '運転中は、疲労や眠気を感じたら休憩をとることが大切である。', correct: true },
+    { text: 'シートベルトは、後部座席でも着用が義務づけられている。', correct: true },
+
+    { text: '信号が青でも、交差点に歩行者がいる場合は停止しなければならない。', correct: true },
+    { text: '運転中の飲酒は法律で禁止されている。', correct: true },
+    { text: '車の灯火は、夜間のみ点灯すればよい。', correct: false },
+    { text: '自動車の運転には常に安全確認が必要である。', correct: true },
+    { text: '運転では適切な速度を守ることが重要である。', correct: true },
+    { text: '駐車禁止場所では駐車してもよい。', correct: false },
+    { text: '運転中の携帯電話での通話は禁止されている。', correct: true },
+    { text: '二輪車のヘルメット着用は任意である。', correct: false },
+    { text: '高速道路の事故は一般道路より死亡率が高い。', correct: true },
+    { text: '運転中の飲食は注意力の低下を招く。', correct: true },
+
+    { text: '交差点では信号の指示に従う必要がある。', correct: true },
+    { text: '速度超過は事故発生の主な原因である。', correct: true },
+    { text: '運転中の携帯電話での通話は禁止されている。', correct: true },
+    { text: '歩行者は横断歩道を渡る際、安全確認してから渡るべきである。', correct: true },
+    { text: '雨の日はブレーキ制動距離が長くなるため注意が必要である。', correct: true },
+    { text: '運転中の睡眠不足は事故につながる危険がある。', correct: true },
+    { text: 'シートベルトは全座席での着用が義務づけられている。', correct: true },
+    { text: '運転には飲酒は禁止されている。', correct: true },
+    { text: '道路標識は運転者に重要な情報を提供している。', correct: true },
+    { text: '運転中の疲労は注意力の低下をもたらす。', correct: true },
+
+    { text: '車の制動距離は路面の状態や天候によって変わる。', correct: true },
+    { text: '夜間の走行ではヘッドライト点灯が義務づけられている。', correct: true },
+    { text: '運転免許の更新は10年ごとに行う。', correct: false },
+    { text: '交通ルールを守ることは安全運転の基本である。', correct: true },
+    { text: '運転中は集中して周囲の状況を確認することが必要である。', correct: true },
+    { text: '車の点検は定期に行うことが望ましい。', correct: true },
+    { text: '交差点での一時停止は必ず停止線の前で行う。', correct: true },
+    { text: '道路の右側に駐車することは認められている。', correct: false },
+    { text: '運転中の携帯電話の操作は法律で禁止されている。', correct: true },
+    { text: '雨の日は車間距離を十分にとる必要がある。', correct: true }
+  ];
+
+  const container = document.getElementById('questions-container');
+
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'question';
+    div.innerHTML = `
+      <p><strong>問題${i + 1}.</strong> ${q.text}</p>
+      <div class="btn-group">
+        <button class="btn-correct">正解</button>
+        <button class="btn-incorrect">不正解</button>
+      </div>
+    `;
+    container.appendChild(div);
+
+    const btnCorrect = div.querySelector('.btn-correct');
+    const btnIncorrect = div.querySelector('.btn-incorrect');
+
+    btnCorrect.addEventListener('click', () => checkAnswer(q.correct === true, btnCorrect, btnIncorrect));
+    btnIncorrect.addEventListener('click', () => checkAnswer(q.correct === false, btnCorrect, btnIncorrect));
+  });
+
+  function checkAnswer(isRight, btnCorrect, btnIncorrect) {
+    if (isRight) {
+      btnCorrect.classList.add('correct');
+      btnIncorrect.disabled = true;
+      btnCorrect.disabled = true;
+    } else {
+      btnIncorrect.classList.add('incorrect');
+      btnCorrect.disabled = true;
+      btnIncorrect.disabled = true;
+      flashRed(btnIncorrect);
+    }
+  }
+
+  function flashRed(button) {
+    let count = 0;
+    const interval = setInterval(() => {
+      button.style.visibility = (button.style.visibility === 'hidden') ? 'visible' : 'hidden';
+      count++;
+      if (count > 5) {
+        clearInterval(interval);
+        button.style.visibility = 'visible';
+      }
+    }, 200);
+  }
+        </script>
+    </body>
+</html>
